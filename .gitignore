@@ -1,0 +1,5 @@
+deploy.md
+upload.ps1
+check.ps1
+uploads/*
+.env

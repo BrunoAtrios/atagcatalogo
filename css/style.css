@@ -1,0 +1,551 @@
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-primary: #1a1a2e;
+    --bg-secondary: #16213e;
+    --bg-tertiary: #0f3460;
+    --accent: #e94560;
+    --accent-hover: #ff6b81;
+    --text-primary: #eee;
+    --text-secondary: #aaa;
+    --page-bg: #fafafa;
+    --page-text: #222;
+    --page-accent: #333;
+    --border-color: rgba(255,255,255,0.12);
+    --shadow: 0 4px 24px rgba(0,0,0,0.4);
+    --radius: 8px;
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── Toolbar ── */
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    height: 50px;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    z-index: 10;
+    flex-shrink: 0;
+}
+
+.toolbar-left,
+.toolbar-center,
+.toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.toolbar-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-left: 4px;
+    white-space: nowrap;
+}
+
+.tool-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tool-btn:hover {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+.zoom-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+    min-width: 40px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ── Main Container ── */
+
+.main-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    padding: 20px;
+}
+
+.book-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* ── Flipbook ── */
+
+#flipbook {
+    box-shadow: var(--shadow);
+    border-radius: 2px;
+}
+
+#flipbook .page {
+    background: var(--page-bg);
+    color: var(--page-text);
+    overflow: hidden;
+}
+
+.page-content {
+    padding: 32px 28px;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.page-content h2 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--accent);
+}
+
+.page-content h3 {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 16px;
+    color: #555;
+}
+
+.page-content p {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+    color: #444;
+}
+
+.page-content blockquote {
+    border-left: 4px solid var(--accent);
+    padding: 12px 16px;
+    margin: 16px 0;
+    background: rgba(233,69,96,0.06);
+    border-radius: 0 4px 4px 0;
+    font-style: italic;
+    color: #666;
+    font-size: 15px;
+}
+
+.highlight-box {
+    background: linear-gradient(135deg, rgba(233,69,96,0.1), rgba(15,52,96,0.1));
+    border: 1px solid rgba(233,69,96,0.3);
+    border-radius: 8px;
+    padding: 16px;
+    margin: 16px 0;
+    font-size: 14px;
+}
+
+.page-image {
+    margin: 16px 0;
+}
+
+.image-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+    border: 2px dashed #ccc;
+    border-radius: 8px;
+    padding: 32px;
+    color: #999;
+    font-size: 13px;
+    gap: 8px;
+    min-height: 160px;
+}
+
+.image-placeholder.landscape {
+    min-height: 200px;
+}
+
+/* ── Cover Pages ── */
+
+.cover-page {
+    background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary)) !important;
+}
+
+.cover-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+    padding: 40px 20px !important;
+}
+
+.cover-decoration {
+    width: 50px;
+    height: 4px;
+    background: var(--accent);
+    border-radius: 2px;
+    margin-bottom: 8px;
+}
+
+.cover-title {
+    font-size: 32px !important;
+    font-weight: 800 !important;
+    color: var(--text-primary) !important;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    line-height: 1.2 !important;
+}
+
+.cover-divider {
+    width: 80px;
+    height: 2px;
+    background: var(--accent);
+    margin: 12px 0;
+    opacity: 0.6;
+}
+
+.cover-subtitle {
+    font-size: 15px !important;
+    color: var(--text-secondary) !important;
+    font-weight: 300;
+}
+
+.cover-author {
+    font-size: 13px !important;
+    color: var(--accent) !important;
+    margin-top: 12px !important;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.back-cover .cover-title {
+    font-size: 28px !important;
+}
+
+.social-links {
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* ── Navigation Buttons ── */
+
+.nav-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.nav-btn:hover {
+    background: var(--accent);
+    color: #fff;
+}
+
+/* ── Bottom Bar ── */
+
+.bottom-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    height: 44px;
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    z-index: 10;
+    flex-shrink: 0;
+}
+
+.page-indicator {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.page-indicator #current-page {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.bottom-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.control-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.control-btn:hover {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+.page-dots {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    margin: 0 6px;
+}
+
+.page-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--border-color);
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.3s;
+}
+
+.page-dot.active {
+    background: var(--accent);
+    width: 16px;
+    border-radius: 3px;
+}
+
+/* ── Modal ── */
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 32px;
+    max-width: 420px;
+    width: 90%;
+    position: relative;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+}
+
+.modal-content h3 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.share-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.share-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-primary);
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s;
+}
+
+.share-btn:hover {
+    background: var(--bg-tertiary);
+    border-color: var(--accent);
+}
+
+.share-url {
+    display: flex;
+    gap: 8px;
+}
+
+.share-url input {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 13px;
+}
+
+.share-url button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.share-url button:hover {
+    background: var(--accent-hover);
+}
+
+/* ── Responsivo ── */
+
+@media (max-width: 768px) {
+    .nav-btn {
+        width: 36px;
+        height: 36px;
+    }
+
+    .nav-btn svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .book-wrapper {
+        gap: 8px;
+    }
+
+    .main-container {
+        padding: 8px;
+    }
+
+    .page-content {
+        padding: 20px 16px;
+    }
+
+    .page-content h2 {
+        font-size: 20px;
+    }
+
+    .cover-title {
+        font-size: 24px !important;
+    }
+
+    .toolbar {
+        padding: 0 12px;
+        height: 42px;
+    }
+
+    .toolbar-title {
+        display: none;
+    }
+
+    .bottom-bar {
+        padding: 0 12px;
+        height: 38px;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-btn {
+        display: none;
+    }
+
+    .bottom-bar {
+        justify-content: center;
+    }
+
+    .page-indicator {
+        margin-right: 12px;
+    }
+}
+
+/* ── Scrollbar ── */
+
+.page-content::-webkit-scrollbar {
+    width: 4px;
+}
+
+.page-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.page-content::-webkit-scrollbar-thumb {
+    background: #ddd;
+    border-radius: 2px;
+}
+
+/* ── turn.js overrides ── */
+
+#flipbook .even {
+    background: linear-gradient(to right, #f5f5f5, var(--page-bg));
+}
+
+#flipbook .odd {
+    background: linear-gradient(to left, #f5f5f5, var(--page-bg));
+}
+
+#flipbook .fixed {
+    background: var(--page-bg);
+}
